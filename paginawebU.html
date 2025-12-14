@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BienvenidoCafeteríaDulceAroma</title>
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-image:url('fachada.png');
+            color: #3a2f2a;
+        }
+select{
+width:46%;
+padding:2px;
+border:2px solid #b07b52;
+margin-top:0.1px;
+}
+input[type='checkbox']{
+margin-rigth:6px;
+}
+    
+
+        header {
+            background: linear-gradient(135deg, #b07b52, #d9a679);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        /* Menú */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .item {
+            background: #fff3e6;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .item h3 {
+            margin: 8px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #b07b52;
+            padding: 10px 18px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #8d6240;
+        }
+
+        /* Carrito */
+        #carrito {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        #lista-carrito p {
+            font-size: 1.1rem;
+            border-bottom: 1px solid #ddd;
+            padding: 6px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #e2d6cc;
+            margin-top: 40px;
+        }
+header{
+align-items:center;
+gap:15px;
+padding:10px 20px;
+}
+logo{
+width:70px;
+heigth:auto;
+            text-align: center;
+
+}
+    </style>
+</head>
+
+<body>
+
+<header class='header'>
+<img src='logocafe.png' alt="logo de la cafeteria" class="logo">
+<div>
+
+    <h1><i class="fa-solid fa-mug-hot"></i>"Cafetería Dulce Aroma"</h1>
+    <p>EL MEJOR SABOR PARA EMEPEZAR TU DÍA</p>
+</header>
+
+<div class="container">
+
+    <!-- Sección presentación -->
+    <div class="card">
+
+
+       <!-- <h2>Nuestra Cafetería</h2>-->
+<style>
+p{
+font-weight:bold;
+color:#4E2A04;
+text-align: center;
+}
+</style>
+        <p>Ven y disfruta de un ambiente cálido con café artesanal y postres hechos con amor que te hacen sentir en casa.</p>
+<p>¡¡Ordena ahora mismo y forma parte de esta experiencia unica e inigualable!! </p>
+    </div>
+
+    <!-- Sección Menú -->
+    <div class="card">
+        <img src='interior.png'>
+        <h2><i class="fa-solid fa-mug-saucer"></i> Menú</h2>
+
+
+        <div class="menu-grid">
+
+            <!-- Productos -->
+            <div class="item">
+        <img src='americano.png'>
+                <h3>Café Americano</h3>
+                <p>$35.00</p>
+                <button class="btn" onclick="agregar('Café Americano', 35)">Agregar</button>
+            </div>
+
+            <div class="item">
+        <img src='capuchino.png'>
+                <h3>Capuchino</h3>
+                <p>$45.00</p>
+                <button class="btn" onclick="agregar('Capuchino', 45)">Agregar</button>
+            </div>
+
+            <div class="item">
+        <img src='latte.png'>
+                <h3>Latte</h3>
+                <p>$42.00</p>
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-latte'>
+<option value=''>Selecciona</option>
+<option value='Vainilla'>Vainilla</option>
+<option value='Caramelo'>Caramelo</option>
+<option value='Moka'>Moka</option>
+<option value='Avellana'>Avellana</option>
+</select>
+<br><br>
+<label><strong>Tamaño:</strong></label><br>
+<select id='tamaño-latte'>
+<option value=''>Selecciona</option>
+<option value='Chico'>Chico</option>
+<option value='Mediano'>Mediano(+$10)</option>
+<option value='Grande'>Grande(+$20)</option>
+</select>
+<br><br>
+            <button class="btn" onclick="agregarLatte()">Agregar</button>
+            </div>
+
+            <div class="item">
+        <img src='frappe.png'>
+                <h3>Frappé</h3>
+                <p>$55.00</p>
+
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-frappe'>
+<option value=''>Selecciona</option>
+<option value='Matcha'>Matcha</option>
+<option value='Chocolate'>Chocolate</option>
+<option value='Caramelo'>Caramelo</option>
+<option value='Moka'>Moka</option>
+<option value='Oreo'>Oreo</option>
+</select>
+<br><br>
+<label><strong>Tamaño:</strong></label><br>
+<select id='tamaño-frappe'>
+<option value=''>Selecciona</option>
+<option value='Chico'>Chico</option>
+<option value='Mediano'>Mediano(+$10)</option>
+<option value='Grande'>Grande(+$25)</option>
+</select>
+<br><br>
+<label><strong>Extra:</strong></label><br>
+<input type='checkbox' id='Crema'>Crema batida(+$8)<br>
+<input type='checkbox' id='Chocolate'>Chocolate(+$9)
+<br><br>
+                <button class="btn" onclick="agregarFrappe()">Agregar</button>
+            </div>
+
+            <div class="item">
+        <img src='malteada.png'>
+                <h3>Malteada</h3>
+                <p>$45.00</p>
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-malteada'>
+<option value=''>Selecciona</option>
+<option value='Fresa'>Fresa</option>
+<option value='Chocolate'>Chocolate</option>
+<option value='Chocolate blanco'>Chocolate blanco</option>
+<option value='Moka'>Moka</option>
+<option value='Oreo'>Oreo</option>
+<option value='Vainilla'>Vainilla</option>
+<option value='Avellana'>Avellana</option>
+<option value='Café'>Café</option>
+</select>
+<br><br>
+<label><strong>Tamaño:</strong></label><br>
+<select id='tamaño-malteada'>
+<option value=''>Selecciona</option>
+<option value='Chico'>Chico</option>
+<option value='Mediano'>Mediano(+$15)</option>
+<option value='Grande'>Grande(+$20)</option>
+</select>
+<br><br>
+            <button class="btn" onclick="agregarMalteada()">Agregar</button>
+            </div>
+
+
+            <div class="item">
+        <img src='smoothie.png'>
+                <h3>Smoothie</h3>
+                <p>$45.00</p>
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-smoothie'>
+<option value=''>Selecciona</option>
+<option value='Fresa'>Fresa</option>
+<option value='Chocolate'>Chocolate</option>
+<option value='Moka'>Moka</option>
+<option value='Platano'>Platano</option>
+<option value='FrutosRojos'>Frutos rojos</option>
+</select>
+<br><br>
+<label><strong>Tamaño:</strong></label><br>
+<select id='tamaño-smoothie'>
+<option value=''>Selecciona</option>
+<option value='Chico'>Chico</option>
+<option value='Mediano'>Mediano(+$10)</option>
+<option value='Grande'>Grande(+$25)</option>
+</select>
+<br><br>
+            <button class="btn" onclick="agregarSmoothie()">Agregar</button>
+            </div>
+
+            <div class="item">
+        <img src='pan_dulce.png'>
+                <h3>Pan dulce</h3>
+                <p>$20.00</p>
+                <button class="btn" onclick="agregar('Pan dulce', 20)">Agregar</button>
+            </div>
+
+
+
+<div class="item">
+        <img src='crepa.png'>
+                <h3>Crepa</h3>
+                <p>$56.00</p>
+
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-crepa'>
+<option value=''>Selecciona</option>
+<option value='Nutella'>Nutella</option>
+<option value='Mermelad de Fresa'>Mermelada de Fresa</option>
+<option value='Mermelada de zarzamora'>Mermelada de Zarzamora</option>
+<option value='Cajeta'>Cajeta</option>
+</select>
+<br><br>
+<label><strong>Extra:</strong></label><br>
+<input type='checkbox' id='Fresas'>Fresas(+$10)<br>
+<input type='checkbox' id='Plátano'>Plátano(+$10)<br>
+<input type='checkbox' id='Lechera'>Lechera(+$10)
+
+<br><br><br>
+                <button class="btn" onclick="agregarCrepa()">Agregar</button>
+            </div>
+
+            <div class="item">
+        <img src='brownie.png'>
+                <h3>Brownie</h3>
+                <p>$28.00</p>
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-brownie'>
+<option value=''>Selecciona</option>
+<option value='Naranja'>Naranja</option>
+<option value='Chocolate'>Chocolate</option>
+
+</select>
+<br><br>
+                <button class="btn" onclick="agregarBrownie()">Agregar</button>
+            </div>
+
+<div class="item">
+        <img src='pastel.png'>
+                <h3>Pastel 3 leches</h3>
+                <p>$30.00</p>
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-pastel'>
+<option value=''>Selecciona</option>
+<option value='Vainilla'>Vainilla</option>
+<option value='Chocolate'>Chocolate</option>
+<option value='Café'>Café</option>
+<option value='Nuez'>Nuez</option>
+
+
+</select>
+<br><br>
+                <button class="btn" onclick="agregarPastel()">Agregar</button>
+            </div>
+
+
+<div class="item">
+        <img src='muffins.png'>
+                <h3>Muffins</h3>
+                <p>$20.00</p>
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-muffins'>
+<option value=''>Selecciona</option>
+<option value='Vainilla'>Vainilla</option>
+<option value='Chocolate'>Chocolate</option>
+<option value='Fresa'>Fresa</option>
+<option value='Naranja'>Naranja</option>
+
+</select>
+<br><br>
+                <button class="btn" onclick="agregarMuffins()">Agregar</button>
+            </div>
+
+
+<div class="item">
+        <img src='pay.png'>
+                <h3>Pay</h3>
+                <p>$35.00</p>
+
+<label><strong>Sabor:</strong></label><br>
+<select id='sabor-pay'>
+<option value=''>Selecciona</option>
+<option value='Limón'>Limón</option>
+<option value='Queso'>Queso</option>
+<option value='Manzana'>Manzana</option>
+<option value='Nuez'>Nuez</option>
+<option value='Plátano'>Plátano</option>
+
+</select>
+<br><br>
+<label><strong>Extra:</strong></label><br>
+<input type='checkbox' id='FrutosRojos'>Frutos rojos(+$5)
+
+<br><br>
+                <button class="btn" onclick="agregarPay()">Agregar</button>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Sección Carrito -->
+    <div id="carrito" class="card">
+
+        <h2><i class="fa-solid fa-cart-shopping"></i> Compra</h2>
+
+        <div id="lista-carrito"></div>
+
+        <h3>Total: $<span id="total">0</span> MXN</h3>
+
+        <button class="btn" onclick="finalizarCompra()">
+            <i class="fa-solid fa-bag-shopping"></i> Finalizar compra
+        </button>
+    </div>
+</div>
+
+<footer>
+    © 2025 Cafetería Dulce Aroma — Hecho con amor y café ☕
+<footer>
+By: EvelynAlejandro, EsmeraldaDeLaLuz, ValeriaGarcía, AndreaMáximo
+</footer>
+</footer>
+
+<script>
+
+function agregarFrappe() {
+    const sabor = document.getElementById('sabor-frappe').value;
+    const tamaño = document.getElementById('tamaño-frappe').value;
+
+    if (sabor === "" || tamaño === "") {
+        alert("Selecciona sabor y tamaño");
+        return;
+    }
+
+    let precio = 55;
+    let extrasTexto = '';
+
+    if (tamaño === 'Mediano') precio += 10;
+    if (tamaño === 'Grande') precio += 25;
+
+    if (document.getElementById('Crema').checked) {
+        precio += 8;
+        extrasTexto += " + Crema batida";
+    }
+    if (document.getElementById('Chocolate').checked) {
+        precio += 9;
+        extrasTexto += " + Chocolate";
+    }
+
+    agregar(`Frappé (${sabor}, ${tamaño}${extrasTexto})`, precio);
+
+    document.getElementById('sabor-frappe').value = '';
+    document.getElementById('tamaño-frappe').value = '';
+    document.getElementById('Crema').checked = false;
+    document.getElementById('Chocolate').checked = false;
+}
+
+
+
+function agregarCrepa() {
+    const sabor = document.getElementById('sabor-crepa').value;
+
+    if (sabor === "") {
+        alert("Selecciona sabor");
+        return;
+    }
+
+    let precio = 56;
+    let extrasTexto = '';
+
+    if (document.getElementById('Fresas').checked) {
+        precio += 10;
+        extrasTexto += " + Fresas";
+    }
+    if (document.getElementById('Plátano').checked) {
+        precio += 10;
+        extrasTexto += " + Plátano";
+    }
+    if (document.getElementById('Lechera').checked) {
+        precio += 10;
+        extrasTexto += " + Lechera";
+    }
+
+    agregar(`Crepa (${sabor}, ${extrasTexto})`, precio);
+
+    document.getElementById('sabor-crepa').value = '';
+    document.getElementById('Fresas').checked = false;
+    document.getElementById('Plátano').checked = false;
+    document.getElementById('Lechera').checked = false;
+
+}
+
+
+
+
+
+function agregarLatte() {
+    const sabor = document.getElementById('sabor-latte').value;
+    const tamaño = document.getElementById('tamaño-latte').value;
+
+    if (sabor === "" || tamaño === "") {
+        alert("Selecciona sabor y tamaño");
+        return;
+    }
+
+    let precio = 42;
+
+    if (tamaño === 'Mediano') precio += 10;
+    if (tamaño === 'Grande') precio += 20;
+
+    agregar(`Latte (${sabor}, ${tamaño})`, precio);
+
+    document.getElementById('sabor-latte').value = '';
+    document.getElementById('tamaño-latte').value = '';
+}
+
+
+function agregarMalteada() {
+    const sabor = document.getElementById('sabor-malteada').value;
+    const tamaño = document.getElementById('tamaño-malteada').value;
+
+    if (sabor === "" || tamaño === "") {
+        alert("Selecciona sabor y tamaño");
+        return;
+    }
+
+    let precio = 45;
+
+    if (tamaño === 'Mediano') precio += 15;
+    if (tamaño === 'Grande') precio += 20;
+
+    agregar(`Malteada (${sabor}, ${tamaño})`, precio);
+
+    document.getElementById('sabor-malteada').value = '';
+    document.getElementById('tamaño-malteada').value = '';
+}
+
+
+function agregarSmoothie() {
+    const sabor = document.getElementById('sabor-smoothie').value;
+    const tamaño = document.getElementById('tamaño-smoothie').value;
+
+    if (sabor === "" || tamaño === "") {
+        alert("Selecciona sabor y tamaño");
+        return;
+    }
+
+    let precio = 45;
+
+    if (tamaño === 'Mediano') precio += 10;
+    if (tamaño === 'Grande') precio += 25;
+
+    agregar(`Smoothie (${sabor}, ${tamaño})`, precio);
+
+    document.getElementById('sabor-smoothie').value = '';
+    document.getElementById('tamaño-smoothie').value = '';
+}
+
+
+function agregarBrownie() {
+    const sabor = document.getElementById('sabor-brownie').value;
+
+    if (sabor === "") {
+        alert("Selecciona sabor");
+        return;
+    }
+
+    let precio = 28;
+
+    agregar(`Brownie (${sabor})`, precio);
+
+    document.getElementById('sabor-brownie').value = '';
+}
+
+
+function agregarPastel() {
+    const sabor = document.getElementById('sabor-pastel').value;
+
+    if (sabor === "") {
+        alert("Selecciona sabor");
+        return;
+    }
+
+    let precio = 30;
+
+
+
+    agregar(`Pastel 3 leches (${sabor})`, precio);
+
+    document.getElementById('sabor-pastel').value = '';
+}
+
+
+function agregarMuffins() {
+    const sabor = document.getElementById('sabor-muffins').value;
+
+    if (sabor === "") {
+        alert("Selecciona sabor");
+        return;
+    }
+
+    let precio = 20;
+
+
+
+    agregar(`Muffins (${sabor})`, precio);
+
+    document.getElementById('sabor-muffins').value = '';
+}
+
+
+
+function agregarPay() {
+    const sabor = document.getElementById('sabor-pay').value;
+
+    if (sabor === "") {
+        alert("Selecciona sabor");
+        return;
+    }
+
+    let precio = 35;
+    let extrasTexto = '';
+
+
+    if (document.getElementById('FrutosRojos').checked) {
+        precio += 5;
+        extrasTexto += " + Frutos rojos";
+    }
+
+
+    agregar(`Pay (${sabor}, ${extrasTexto})`, precio);
+
+    document.getElementById('sabor-pay').value = '';
+    document.getElementById('FrutosRojos').checked = false;
+
+}
+
+
+
+
+
+
+
+
+
+    let total = 0;
+
+    function agregar(nombre, precio) {
+        const lista = document.getElementById("lista-carrito");
+
+        const item = document.createElement("p");
+        item.textContent = nombre + " - $" + precio;
+        lista.appendChild(item);
+
+        total += precio;
+        document.getElementById("total").textContent = total;
+    }
+
+    function finalizarCompra() {
+        if (total === 0) {
+            alert("No hay pedido por comprar.");
+        } else {
+            alert("¡Gracias por tu compra! Total pagado: $" + total + ".00");
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
